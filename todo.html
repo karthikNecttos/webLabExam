@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <center>
+        <h1>To-Do List</h1>
+        <input type="text" placeholder="Enter the Task here" id="task">
+        <button onClick="add()">Add</button>
+
+        <ul style="list-style: none;" id="list"></ul>
+
+    </center>
+    <script>
+        function add() {
+            let tasks = []
+            let t = document.getElementById("task").value
+            tasks.push(t)
+            // console.log(tasks);
+            // console.log(tasks)
+            let li = document.createElement("li")
+
+            li.innerHTML = t + 
+            `<input type="checkbox" style="text-decoration: dashed;">
+            <button onClick="this.parentElement.remove()">Delete</button>`
+
+            document.getElementById("list").appendChild(li)
+        }
+    </script>
+</body>
+</html>
